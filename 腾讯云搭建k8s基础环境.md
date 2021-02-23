@@ -8,17 +8,17 @@
 192.168.116.129 k8s-node1
 192.168.116.130 k8s-node2
 ```
-### 关闭防火墙：
+##### 关闭防火墙：
 ```bash
 # systemctl stop firewalld
 # systemctl disable firewalld
 ```
-### 禁用SELinux：
+##### 禁用SELinux：
 ```bash
 # setenforce 0
 # sed -i 's/SELINUX=permissive/SELINUX=disabled/' /etc/sysconfig/selinux
 ```
-### 关闭系统的Swap
+##### 关闭系统的Swap
 ```bash
 # swapoff -a
 [root@localhost /]# sed -i 's/.*swap.*/#&/' /etc/fstab     #修改/etc/fstab文件，注释掉swap的自动挂载
@@ -27,11 +27,11 @@
 Mem:           3935         144        3415           8         375        3518
 Swap:             0           0           0
 ```
-### 清理yum：
+##### 清理yum：
 ```bash
 [root@k8s-master ~]# yum clean all && yum makecache fast
 ```
-### 配置资源限制，设置系统文件句柄数
+##### 配置资源限制，设置系统文件句柄数
 ```bash
 [root@k8s-master ~]# cat << EOF >>/etc/security/limits.conf 
 * soft nofile 65536
@@ -42,11 +42,11 @@ Swap:             0           0           0
 * hard memlock  unlimited
 EOF
 ```
-### 同步时间：
+##### 同步时间：
 ```bash
 systemctl start chronyd.service && systemctl enable chronyd.service
 ```
-### 设置内核参数
+##### 设置内核参数
 ```bash
 [root@k8s-master ~]# cat <<EOF > /etc/sysctl.d/k8s.conf
 net.ipv4.ip_forward = 1
@@ -68,7 +68,7 @@ net.ipv4.tcp_keepalive_probes = 10
 bridge-nf-call-arptables  bridge-nf-call-iptables        bridge-nf-filter-vlan-tagged
 bridge-nf-call-ip6tables  bridge-nf-filter-pppoe-tagged  bridge-nf-pass-vlan-input-dev
 ```
-### 配置IPVS模块
+##### 配置IPVS模块
 ```bash
 [root@k8s-master ~]# cat <<EOF >>/etc/sysconfig/modules/ipvs.modules
 #!/bin/bash
@@ -93,7 +93,7 @@ libcrc32c              12644  3 xfs,ip_vs,nf_conntrack
 # modprobe br_netfilter
 # sysctl -p /etc/sysctl.d/k8s.conf
 ```
-### 安装IPset、ipvsadm和一些依赖包及相关工具
+##### 安装IPset、ipvsadm和一些依赖包及相关工具
 ```bash
 [root@k8s-master ~]# yum install -y ipset ipvsadm
 [root@k8s-master ~]# yum install -y epel-release
@@ -118,7 +118,7 @@ docker-engine
 # yum install -y docker-ce-18.06.1.ce-3.el7    //安装最新docker yum install docker-ce -y
 # systemctl start docker && systemctl enable docker     /启动docker
 ```
-### 配置docker加速器
+##### 配置docker加速器
 ```bash
 [root@k8s-master ~]# cat > /etc/docker/daemon.json << EOF
  
@@ -185,7 +185,7 @@ EOF
 注意安装顺序，一定不要先安装 kubeadm，因为 kubeadm 会自动安装最新版本的 kubelet 与 kubectl，导致版本不一致问题。
 [root@k8s-master ~]# yum install -y kubelet-1.18.12 kubectl-1.18.12 kubeadm-1.18.12
 ```
-### 配置启动kubelet（所有节点）
+##### 配置启动kubelet（所有节点）
 ```bash
 1.配置kubelet使用pause镜像
 配置变量：
@@ -201,7 +201,7 @@ EOF
 # systemctl daemon-reload
 # systemctl enable kubelet && systemctl restart kubelet
 ```
-### 安装kubectl命令补全工具
+##### 安装kubectl命令补全工具
 ```bash
 [root@k8s-master ~]# yum install -y bash-completion && source /usr/share/bash-completion/bash_completion &&  source <(kubectl completion bash) &&  echo "source <(kubectl completion bash)" >> ~/.bashrc
 ```
