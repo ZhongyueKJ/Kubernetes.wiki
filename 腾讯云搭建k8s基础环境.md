@@ -1,5 +1,5 @@
 # kubeadm方式部署k8s集群
-## 初始化三台机器
+### 初始化三台机器
 ```bash
 [root@k8s-master ~]# cat /etc/hosts
 127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4
@@ -99,7 +99,7 @@ libcrc32c              12644  3 xfs,ip_vs,nf_conntrack
 [root@k8s-master ~]# yum install -y epel-release
 [root@k8s-master ~]# yum install -y yum-utils device-mapper-persistent-data lvm2 net-tools conntrack-tools libseccomp libtool-ltdl
 ```
-## 安装docker
+### 安装docker
 ```bash
 # yum remove docker \
 docker-client \
@@ -144,7 +144,7 @@ docker-engine
 EOF
 [root@node03 ~]# systemctl restart docker
 ```
-## 获取镜像，所有机器都必须获取镜像
+### 获取镜像，所有机器都必须获取镜像
 ```bash
 #####阿里仓库下载#####
 # docker pull mirrorgooglecontainers/kube-apiserver-amd64:v1.12.3
@@ -165,7 +165,7 @@ EOF
 # docker tag mirrorgooglecontainers/etcd-amd64:3.2.24 k8s.gcr.io/etcd:3.2.24
 # docker tag kuberneter/coredns:1.2.2 k8s.gcr.io/coredns:1.2.2
 ```
-## 所有节点安装kubeadm、kubelet和kubectl:
+### 所有节点安装kubeadm、kubelet和kubectl:
 ```bash
 配置源
 # cat <<EOF > /etc/yum.repos.d/kubernetes.repo
@@ -205,7 +205,7 @@ EOF
 ```bash
 [root@k8s-master ~]# yum install -y bash-completion && source /usr/share/bash-completion/bash_completion &&  source <(kubectl completion bash) &&  echo "source <(kubectl completion bash)" >> ~/.bashrc
 ```
-## 配置master节点，生成token信息
+### 配置master节点，生成token信息
 ```bash
 [root@k8s-master ~]# cat > kubeadm-config.yaml << EOF
  
@@ -267,7 +267,7 @@ kubeadm join 192.168.116.128:6443 --token p9uu0v.otioniqssoberwo6 \
 NAME         STATUS     ROLES    AGE     VERSION
 k8s-master   NotReady   master   2m41s   v1.17.4
 ```
-## 部署网络插件 （master节点）
+### 部署网络插件 （master节点）
 Kubernetes 中可以部署很多种网络插件，不过比较流行也推荐的有两种：
 Flannel： Flannel 是基于 Overlay 网络模型的网络插件，能够方便部署，一般部署后只要不出问题，一般不需要管它。
 Calico： 与 Flannel 不同，Calico 是一个三层的数据中心网络方案，使用 BGP 路由协议在主机之间路由数据包，可以灵活配置网络策略。
@@ -292,7 +292,7 @@ kube-scheduler-k8s-master                  1/1     Running   0          33m
 kube-proxy-h5qzs                           1/1     Running   0          53m
 [root@k8s-master ~]# kubectl logs kube-proxy-h5qzs -n kube-system   //选择其他一个pod查看，里面有ipvs关键字则代表使用了ipvs网络模式
 ```
-## node节点加入集群
+### node节点加入集群
 ```bash
 配置node节点加入集群：
 在所有node节点操作，此命令为初始化master成功后返回的结果
