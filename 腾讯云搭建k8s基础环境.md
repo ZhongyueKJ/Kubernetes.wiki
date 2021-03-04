@@ -147,23 +147,23 @@ EOF
 ### 获取镜像，所有机器都必须获取镜像
 ```bash
 #####阿里仓库下载#####
-# docker pull mirrorgooglecontainers/kube-apiserver-amd64:v1.12.3
-# docker pull mirrorgooglecontainers/kube-controller-manager-amd64:v1.12.3
-# docker pull mirrorgooglecontainers/kube-scheduler-amd64:v1.12.3
-# docker pull mirrorgooglecontainers/kube-proxy-amd64:v1.12.3
-# docker pull  mirrorgooglecontainers/pause-amd64:3.1
+# docker pull mirrorgooglecontainers/kube-apiserver-amd64:v1.19.0
+# docker pull mirrorgooglecontainers/kube-controller-manager-amd64:v1.19.0
+# docker pull mirrorgooglecontainers/kube-scheduler-amd64:v1.19.0
+# docker pull mirrorgooglecontainers/kube-proxy-amd64:v1.19.0
+# docker pull  mirrorgooglecontainers/pause-amd64:3.2
 # docker pull mirrorgooglecontainers/etcd-amd64:3.2.24
-# docker pull kuberneter/coredns:1.2.2
+# docker pull kuberneter/coredns:1.7.0
 
-下载完了之后需要将aliyun下载下来的所有镜像打成k8s.gcr.io/kube-controller-manager:v1.17.0这样的tag
+下载完了之后需要将aliyun下载下来的所有镜像打成k8s.gcr.io/kube-controller-manager:v1.19.0这样的tag,不然k8s识别不出来该镜像。
 
-# docker tag mirrorgooglecontainers/kube-apiserver-amd64:v1.12.3  k8s.gcr.io/kube-apiserver:v1.12.3
-# docker tag mirrorgooglecontainers/kube-controller-manager-amd64:v1.12.3 k8s.gcr.io/kube-controller-manager:v1.12.3
-# docker tag mirrorgooglecontainers/kube-scheduler-amd64:v1.12.3 k8s.gcr.io/kube-scheduler:v1.12.3
-# docker tag mirrorgooglecontainers/kube-proxy-amd64:v1.12.3 k8s.gcr.io/kube-proxy:v1.12.3
-# docker tag mirrorgooglecontainers/pause-amd64:3.1 k8s.gcr.io/pause:3.1
+# docker tag mirrorgooglecontainers/kube-apiserver-amd64:v1.19.0  k8s.gcr.io/kube-apiserver:v1.19.0
+# docker tag mirrorgooglecontainers/kube-controller-manager-amd64:v1.19.0 k8s.gcr.io/kube-controller-manager:v1.19.0
+# docker tag mirrorgooglecontainers/kube-scheduler-amd64:v1.19.0 k8s.gcr.io/kube-scheduler:v1.19.0
+# docker tag mirrorgooglecontainers/kube-proxy-amd64:v1.19.0 k8s.gcr.io/kube-proxy:v1.19.0
+# docker tag mirrorgooglecontainers/pause-amd64:3.2 k8s.gcr.io/pause:3.2
 # docker tag mirrorgooglecontainers/etcd-amd64:3.2.24 k8s.gcr.io/etcd:3.2.24
-# docker tag kuberneter/coredns:1.2.2 k8s.gcr.io/coredns:1.2.2
+# docker tag kuberneter/coredns:1.7.0 k8s.gcr.io/coredns:1.7.0
 ```
 ### 所有节点安装kubeadm、kubelet和kubectl:
 ```bash
